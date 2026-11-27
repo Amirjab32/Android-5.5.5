@@ -69,6 +69,11 @@ function isDatabaseEmpty(data: any): boolean {
       }
     }
   }
+  const taharatVal = data.focusflow_taharat_state;
+  if (taharatVal && typeof taharatVal === "object") {
+    if (Array.isArray(taharatVal.history) && taharatVal.history.length > 0) return false;
+    if (Number(taharatVal.updatedAt) > 0) return false;
+  }
   return true;
 }
 
@@ -101,6 +106,11 @@ export function calculateDatabaseItemCount(data: any): number {
   if (!Array.isArray(data.focusflow_planner) && data.focusflow_planner && typeof data.focusflow_planner === "object") {
     if (data.focusflow_planner.slots && typeof data.focusflow_planner.slots === "object") {
       count += Object.keys(data.focusflow_planner.slots).length;
+    }
+  }
+  if (data.focusflow_taharat_state && typeof data.focusflow_taharat_state === "object") {
+    if (Array.isArray(data.focusflow_taharat_state.history)) {
+      count += data.focusflow_taharat_state.history.length;
     }
   }
   return count;

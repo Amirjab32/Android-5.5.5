@@ -1490,6 +1490,7 @@ export const BACKUP_KEYS = [
   "focusflow_srs_reminder_settings",
   "focusflow_app_settings",
   POSTPONE_STATE_KEY,
+  "focusflow_taharat_state",
 ];
 
 const OBJECT_BACKUP_KEYS = new Set([
@@ -1498,6 +1499,7 @@ const OBJECT_BACKUP_KEYS = new Set([
   "focusflow_srs_reminder_settings",
   "focusflow_app_settings",
   POSTPONE_STATE_KEY,
+  "focusflow_taharat_state",
 ]);
 
 export function exportDatabase(): string {
@@ -1744,6 +1746,7 @@ export function importDatabase(jsonString: string, forceOverride: boolean = fals
       window.dispatchEvent(new CustomEvent("focusflow-prayer-settings-changed"));
       window.dispatchEvent(new CustomEvent("focusflow-srs-reminder-changed"));
       window.dispatchEvent(new CustomEvent("focusflow-app-settings-changed"));
+      window.dispatchEvent(new CustomEvent("focusflow-taharat-changed"));
       window.dispatchEvent(new CustomEvent("focusflow-reminders-reschedule"));
       window.dispatchEvent(new CustomEvent("focusflow-data-changed", { detail: { key: "database_import" } }));
     }

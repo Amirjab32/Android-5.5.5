@@ -1402,14 +1402,14 @@ export default function PlannerView() {
               }}
             >
               <div className="overflow-x-auto">
-                <table className="w-full text-right border-collapse min-w-[780px]">
+                <table className="w-full text-right border-collapse min-w-[756px]">
                   <thead>
                     <tr
                       className="border-b text-[11px] font-semibold select-none"
                       style={{ borderColor: hairline, backgroundColor: subtleSurface, color: fgMuted }}
                     >
                       <th className="py-3 px-1.5 text-center w-9" style={{ width: 38 }} title="افزودن بازه بین سطرها">+</th>
-                      <th className="py-3 px-2 text-center w-16" style={{ width: 68 }}>وضعیت</th>
+                      <th className="py-3 px-1 text-center w-12" style={{ width: 46 }}>وضعیت</th>
                       <th className="py-3 px-2 text-center w-28" style={{ width: 118 }}>بازه زمانی</th>
                       <th className="py-3 px-1.5 text-center border-x text-indigo-400/90" style={{ borderColor: hairline, width: 70 }}>
                         برنامه · اصلی
@@ -1533,8 +1533,8 @@ export default function PlannerView() {
                           </td>
 
                           {/* وضعیت تیک و تایمر زنده */}
-                          <td className="py-2 px-1.5 text-center" style={{ width: 68 }}>
-                            <div className="flex items-center justify-center gap-1.5">
+                          <td className="py-1.5 px-1 text-center" style={{ width: 46 }}>
+                            <div className="flex flex-col items-center justify-center gap-1">
                               <button
                                 type="button"
                                 onClick={() => handleToggleCheck(entry)}

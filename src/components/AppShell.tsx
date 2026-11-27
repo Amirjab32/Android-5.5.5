@@ -27,6 +27,8 @@ import GoingUpView from "@/views/GoingUpView";
 import PlannerView from "@/views/PlannerView";
 import CalendarView from "@/views/CalendarView";
 import SettingsView from "@/views/SettingsView";
+import TaharatView from "@/views/TaharatView";
+import TaharatAmbientOverlay from "@/components/taharat/TaharatAmbientOverlay";
 import PlannerFloatingTimer from "@/components/planner/PlannerFloatingTimer";
 import PrayerTimelineBar from "@/components/prayer/PrayerTimelineBar";
 import { TimeCheckService } from "@/lib/timeCheck";
@@ -511,6 +513,7 @@ function AppContent() {
   return (
     <PullToRefresh>
       <div dir="rtl" className={`${isFixedViewportView ? "h-dvh overflow-hidden" : "min-h-screen"} flex flex-col font-sans transition-colors duration-300`} style={{ backgroundColor: bg, color: fg }}>
+      <TaharatAmbientOverlay />
       {/* نوار بالایی و تایم‌لاین نماز به صورت چسبان در بالای صفحه */}
       <div className="sticky top-0 z-30 w-full shrink-0">
         <TopBar 
@@ -577,6 +580,9 @@ function AppContent() {
             )}
             {view === "motivation" && (
               <MotivationView />
+            )}
+            {view === "taharat" && (
+              <TaharatView />
             )}
             {view === "settings" && (
               <SettingsView

@@ -10,6 +10,7 @@ import {
   Calendar,
   CalendarDays,
   CalendarClock,
+  Droplets,
   LucideIcon,
 } from "lucide-react";
 
@@ -24,7 +25,8 @@ export type MainNavId =
   | "quiz"
   | "motivation"
   | "notes"
-  | "postpone";
+  | "postpone"
+  | "taharat";
 
 export type AppViewId = MainNavId | "settings";
 
@@ -102,6 +104,12 @@ export const NAV_ITEMS: NavItemConfig[] = [
     description: "جابه‌جایی کنترل‌شده زنجیره‌های تسک با سهمیه ماهانه",
     icon: CalendarClock,
   },
+  {
+    id: "taharat",
+    label: "وضعیت طهارت",
+    description: "ثبت وضعیت پاک و جنابت، تاریخچه زمانی و ریزتم محیطی",
+    icon: Droplets,
+  },
 ];
 
 export const MAIN_NAV_IDS: MainNavId[] = NAV_ITEMS.map((item) => item.id);
@@ -118,6 +126,7 @@ export const VIEW_TITLES: Record<string, string> = {
   quiz: "ردیاب تست",
   motivation: "انگیزه و اهداف",
   notes: "دفترچه یادداشت",
+  taharat: "وضعیت طهارت",
   settings: "تنظیمات",
 };
 

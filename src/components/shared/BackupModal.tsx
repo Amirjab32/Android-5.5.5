@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { pickNewestIntroTimestamp } from "@/lib/introTiming";
+import { TAHARAT_STATE_KEY, mergeTaharatStates } from "@/lib/taharat";
 import { 
   X, 
   Download, 
@@ -699,6 +700,8 @@ export default function BackupModal({ isOpen, onClose, onSuccess }: Props) {
         "focusflow_going_up_state",
         "focusflow_srs_reminder_settings",
         "focusflow_app_settings",
+        "focusflow_postpone_state",
+        TAHARAT_STATE_KEY,
       ]);
 
       BACKUP_KEYS.forEach((key) => {
@@ -753,6 +756,10 @@ export default function BackupModal({ isOpen, onClose, onSuccess }: Props) {
         ...(serverData["focusflow_app_settings"] || {}),
         ...(localDataObj["focusflow_app_settings"] || {})
       };
+      merged[TAHARAT_STATE_KEY] = mergeTaharatStates(
+        localDataObj[TAHARAT_STATE_KEY],
+        serverData[TAHARAT_STATE_KEY]
+      );
 
       // تاریخ کنکور و امتحانات نهایی و حالت امن و تم
       merged["focusflow_konkur_date"] = localDataObj["focusflow_konkur_date"] || serverData["focusflow_konkur_date"] || "2027-06-25";

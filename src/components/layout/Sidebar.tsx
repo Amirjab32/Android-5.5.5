@@ -7,6 +7,7 @@ import { toPersianDigits } from "@/lib/shamsi";
 import { NAV_ITEMS, MainNavId } from "@/lib/navigation";
 import { APP_SETTINGS_EVENT, AppSettingsService } from "@/lib/appSettings";
 import { markLocalModified } from "@/lib/store";
+import { TAHARAT_CHANGED_EVENT, TaharatStatus, TaharatStore } from "@/lib/taharat";
 
 interface Props {
   open: boolean;
@@ -24,23 +25,28 @@ export default function Sidebar({ open, view, onViewChange, onClose, onOpenBacku
   const [safeMode, setSafeMode] = useState(() => {
     return localStorage.getItem("focusflow_safe_mode") !== "false";
   });
+  const [taharatStatus, setTaharatStatus] = useState<TaharatStatus>(() => TaharatStore.getCurrentStatus());
 
   useEffect(() => {
     const syncAppSettings = () => setHiddenMenuIds(AppSettingsService.get().hiddenMenuIds);
     const syncSafeMode = () => setSafeMode(localStorage.getItem("focusflow_safe_mode") !== "false");
+    const syncTaharat = () => setTaharatStatus(TaharatStore.getCurrentStatus());
     const syncAll = () => {
       syncAppSettings();
       syncSafeMode();
+      syncTaharat();
     };
     window.addEventListener(APP_SETTINGS_EVENT, syncAppSettings);
     window.addEventListener("safe-mode-changed", syncSafeMode);
+    window.addEventListener(TAHARAT_CHANGED_EVENT, syncTaharat);
     window.addEventListener("focusflow-db-synced", syncAll);
-    window.addEventListener("focusflow-data-changed", syncAppSettings);
+    window.addEventListener("focusflow-data-changed", syncAll);
     return () => {
       window.removeEventListener(APP_SETTINGS_EVENT, syncAppSettings);
       window.removeEventListener("safe-mode-changed", syncSafeMode);
+      window.removeEventListener(TAHARAT_CHANGED_EVENT, syncTaharat);
       window.removeEventListener("focusflow-db-synced", syncAll);
-      window.removeEventListener("focusflow-data-changed", syncAppSettings);
+      window.removeEventListener("focusflow-data-changed", syncAll);
     };
   }, []);
 
@@ -169,7 +175,22 @@ export default function Sidebar({ open, view, onViewChange, onClose, onOpenBacku
                   }}
                 >
                   <Icon className="h-5 w-5 flex-shrink-0" />
-                  <span>{label}</span>
+                  <span className="flex-1 text-right">{label}</span>
+                  {id === "taharat" && (
+                    <span
+                      data-testid="sidebar-taharat-indicator"
+                      aria-label={taharatStatus === "pak" ? "وضعیت فعلی: پاک" : "وضعیت فعلی: جنابت"}
+                      title={taharatStatus === "pak" ? "وضعیت فعلی: پاک" : "وضعیت فعلی: جنابت"}
+                      className="h-2.5 w-2.5 rounded-full flex-shrink-0"
+                      style={{
+                        backgroundColor: taharatStatus === "pak" ? "#10b981" : "#f43f5e",
+                        boxShadow:
+                          taharatStatus === "pak"
+                            ? "0 0 8px rgba(16, 185, 129, 0.75)"
+                            : "0 0 8px rgba(244, 63, 94, 0.85)",
+                      }}
+                    />
+                  )}
                 </motion.button>
               ))}
             </nav>

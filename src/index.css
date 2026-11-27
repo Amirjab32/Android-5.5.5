@@ -22,6 +22,19 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes taharat-janabat-pulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.taharat-janabat-pulse {
+  animation: taharat-janabat-pulse 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
